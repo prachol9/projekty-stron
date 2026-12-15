@@ -1,8 +1,58 @@
 <!DOCTYPE html>
-<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Projekty stron</title>
-<style>body{font:17px/1.6 system-ui,sans-serif;max-width:640px;margin:64px auto;padding:0 24px;color:#1c1f21}a{color:#1f6fe0}li{margin:8px 0}</style></head>
-<body><h1>Projekty stron</h1><ul>
-<li><a href="remonty/">Firma remontowo-wykończeniowa, Trójmiasto</a></li>
-<li><a href="analityk/">Analityk danych dla gastronomii</a></li>
-<li><a href="skalo/">SKALO: propozycja pierwszego ekranu</a></li>
-</ul></body></html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Max: teksty, strony i arkusze na zamówienie</title>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14181B;--muted:#5A636A;--line:#E2E6E9;--bg:#FFFFFF;--soft:#F3F5F7;--accent:#1F6FE0}
+*{box-sizing:border-box}body{margin:0;font:17px/1.6 Onest,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+.w{max-width:960px;margin:0 auto;padding:0 24px}
+header{padding:72px 0 40px}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.08;letter-spacing:-.02em;margin:0;max-width:18ch}
+.lead{font-size:20px;color:var(--muted);max-width:52ch;margin:20px 0 0}
+h2{font-size:26px;margin:0 0 18px;letter-spacing:-.01em}
+section{padding:40px 0;border-top:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td{padding:14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap;font-weight:700;padding-left:16px}
+td small{display:block;color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{display:block;background:var(--soft);border-radius:10px;padding:20px;text-decoration:none;color:inherit}
+.card b{display:block;font-size:18px;margin-bottom:4px}
+.card span{color:var(--muted);font-size:15px}
+.card:hover b{color:var(--accent)}
+ol{padding-left:20px;margin:0}li{margin:6px 0}
+footer{padding:40px 0 64px;color:var(--muted);font-size:15px;border-top:1px solid var(--line)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+</style></head><body>
+<div class="w">
+<header>
+<h1>Teksty, strony i arkusze. Szybko i bez agencyjnych cen.</h1>
+<p class="lead">Piszę teksty na strony i blogi, projektuję i koduję landing page, buduję arkusze Excel i sprawdzam kod małych aplikacji. Proste zlecenia oddaję w 24–72 godziny.</p>
+</header>
+
+<section><h2>Przykładowe realizacje</h2>
+<div class="grid">
+<a class="card" href="remonty/"><b>Strona firmy remontowej</b><span>Kalkulator orientacyjnej wyceny, usługi, etapy pracy, formularz</span></a>
+<a class="card" href="analityk/"><b>Landing page analityka danych</b><span>Ciemny styl premium, animowany paragon, wykresy i case study</span></a>
+<a class="card" href="skalo/"><b>Pierwszy ekran dla systemu zakupowego B2B</b><span>Hasło, historia produktu i interaktywna makieta zamówienia</span></a>
+<a class="card" href="teksty/styl-skandynawski/"><b>Artykuł blogowy SEO</b><span>Styl skandynawski w małym mieszkaniu, ok. 4500 znaków</span></a>
+</div></section>
+
+<section><h2>Cennik</h2>
+<table>
+<tr><td>Artykuł blogowy SEO<small>ok. 5000 znaków, z nagłówkami, meta i FAQ</small></td><td>120 zł</td></tr>
+<tr><td>Opisy produktów do sklepu<small>unikalne, pod wyszukiwarkę, od 10 sztuk</small></td><td>od 15 zł / szt.</td></tr>
+<tr><td>Teksty na stronę firmową<small>do 5 podstron, z meta title i description</small></td><td>od 400 zł</td></tr>
+<tr><td>Landing page<small>projekt i gotowy kod HTML/CSS, wersja na telefon</small></td><td>od 700 zł</td></tr>
+<tr><td>Arkusz Excel lub Google Sheets<small>formuły, raporty, automatyczne zestawienia, instrukcja</small></td><td>od 200 zł</td></tr>
+<tr><td>Przegląd kodu małej aplikacji<small>bezpieczeństwo płatności, bazy danych, kluczy API; raport i poprawki</small></td><td>od 300 zł</td></tr>
+</table></section>
+
+<section><h2>Jak pracuję</h2>
+<ol><li>Piszesz, czego potrzebujesz. Odpowiadam z wyceną i terminem, zwykle w ciągu godziny.</li>
+<li>Robię pierwszą wersję i wysyłam link do podglądu.</li>
+<li>Dwie rundy poprawek w cenie.</li>
+<li>Płacisz po akceptacji gotowej pracy.</li></ol></section>
+
+<footer>Max. Zlecenia online z całej Polski.</footer>
+</div></body></html>
