@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analiza danych dla restauracji i barów: raporty, które pokazują, gdzie uciekają pieniądze</title>
+<meta name="description" content="Analizuję przychody i koszty restauracji oraz barów. Raporty z konkretnymi decyzjami: food cost, koszt pracy, menu, godziny sprzedaży.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --espresso:#17120F; --roast:#221A15; --roast-2:#2C221C; --line:#3A2E26;
+  --crema:#EDE3D3; --ash:#A39586; --brass:#C9A35C; --brass-soft:#8E7444; --bordeaux:#A23A48;
+  --paper:#F3ECDF; --ink:#231B16;
+  --display:"Archivo", "Arial Narrow", system-ui, sans-serif;
+  --body:"Source Serif 4", Georgia, serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+  --wrap:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--espresso);color:var(--crema);font:18px/1.65 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:2px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:var(--display);font-weight:800;margin:0;line-height:1.02;letter-spacing:-.01em}
+h2{font-size:clamp(34px,4.6vw,56px);font-stretch:75%;max-width:16ch}
+p{margin:0}
+.lede{color:var(--ash);max-width:46ch;margin-top:18px}
+.btn{display:inline-block;font:700 16px/1 var(--display);font-stretch:100%;text-decoration:none;padding:17px 26px;border-radius:6px;
+  background:var(--brass);color:var(--espresso);border:0;cursor:pointer}
+.btn:hover{background:#d8b56f}
+.btn-ghost{background:transparent;color:var(--crema);box-shadow:inset 0 0 0 1px var(--line)}
+.btn-ghost:hover{background:var(--roast)}
+
+/* nav */
+header{position:sticky;top:0;z-index:5;background:rgba(23,18,15,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{font:800 20px/1 var(--display);font-stretch:80%;text-decoration:none}
+.brand span{color:var(--brass)}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font:500 15px/1 var(--display)}
+.nav ul a{text-decoration:none;color:var(--ash)} .nav ul a:hover{color:var(--crema)}
+.nav .btn{padding:12px 18px;font-size:14px}
+@media (max-width:860px){.nav ul{display:none}}
+
+/* hero */
+.hero{padding:88px 0 110px;display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:start}
+.hero h1{font-size:clamp(46px,7.2vw,96px);font-stretch:68%;font-weight:850;max-width:11ch}
+.hero .lede{font-size:20px;margin-top:26px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}
+.hero-facts{display:flex;gap:40px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line);color:var(--ash);font-size:15px}
+.hero-facts strong{display:block;font:800 30px/1 var(--display);font-stretch:70%;color:var(--crema);margin-bottom:6px}
+
+/* receipt */
+.printer{position:relative;padding-top:18px}
+.printer::before{content:"";position:absolute;left:-10px;right:-10px;top:0;height:22px;border-radius:8px 8px 3px 3px;
+  background:linear-gradient(#3b302a,#2a211c);box-shadow:inset 0 -6px 0 #120e0b}
+.receipt-clip{overflow:hidden;margin-top:4px}
+.receipt{background:var(--paper);color:var(--ink);font:13.5px/1.55 var(--mono);padding:26px 24px 34px;
+  transform:translateY(-100%);animation:print 2.4s steps(26,end) .5s forwards;
+  -webkit-mask:radial-gradient(circle 7px at 7px 100%,transparent 6.5px,#000 7px) bottom/14px 100% repeat-x;
+  mask:radial-gradient(circle 7px at 7px 100%,transparent 6.5px,#000 7px) bottom/14px 100% repeat-x}
+@keyframes print{to{transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.receipt{animation:none;transform:none}}
+.receipt .c{text-align:center}
+.receipt .hd{font-weight:600;font-size:15px}
+.receipt hr{border:0;border-top:1.5px dashed #b8ab97;margin:12px 0}
+.receipt .row{display:flex;justify-content:space-between;gap:12px}
+.receipt .row b{font-weight:600}
+.receipt .warn{color:#9a2f3c}
+.receipt .note{color:#6e6152;font-size:12px}
+.receipt .total{font-size:17px;font-weight:600;margin-top:4px}
+.receipt .bar{height:30px;margin-top:16px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px,var(--ink) 8px 11px,transparent 11px 12px)}
+@media (max-width:900px){.hero{grid-template-columns:1fr;gap:56px;padding-top:56px}.printer{max-width:400px}}
+
+/* sections */
+section{padding:110px 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap;margin-bottom:56px}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:s;position:relative}
+.step{padding:0 26px 0 0;position:relative}
+.step .n{font:800 15px/1 var(--display);color:var(--espresso);background:var(--brass);width:36px;height:36px;border-radius:50%;
+  display:grid;place-items:center;position:relative;z-index:1}
+.steps::before{content:"";position:absolute;top:18px;left:18px;right:40px;height:1px;background:var(--brass-soft)}
+.step h3{font-size:30px;font-stretch:72%;margin:26px 0 12px}
+.step p{color:var(--ash);font-size:16.5px;max-width:28ch}
+.step .out{margin-top:16px;font:600 14px/1.4 var(--display);color:var(--brass)}
+@media (max-width:860px){.steps{grid-template-columns:1fr 1fr;row-gap:48px}.steps::before{display:none}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+
+/* reports */
+.reports{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto auto;gap:22px}
+.slide{background:var(--roast);border:1px solid var(--line);border-radius:10px;padding:28px 28px 24px}
+.slide.big{grid-row:span 2;display:flex;flex-direction:column}
+.slide h3{font-size:24px;font-stretch:80%;font-weight:700}
+.slide .q{color:var(--ash);font-size:15.5px;margin:6px 0 20px}
+.slide .take{margin-top:auto;padding-top:18px;border-top:1px solid var(--line);font-size:15.5px}
+.slide .take b{color:var(--brass);font-weight:600}
+.slide svg{display:block;width:100%;height:auto}
+.slide svg text{font-family:var(--display);fill:var(--ash);font-size:11px}
+.ex{display:inline-block;margin-left:8px;font:500 12px/1 var(--display);color:var(--ash);border:1px solid var(--line);padding:4px 7px;border-radius:4px;vertical-align:middle}
+@media (max-width:900px){.reports{grid-template-columns:1fr}.slide.big{grid-row:auto}}
+
+/* case */
+.case{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+.case p+p{margin-top:16px}
+.sample{font:500 14px/1.4 var(--display);color:var(--ash);margin-bottom:18px}
+.case .body{color:var(--ash)}
+.ledger{border-top:2px solid var(--crema)}
+.ledger .l{display:grid;grid-template-columns:1fr auto auto;gap:24px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line)}
+.ledger .k{font-size:17px}
+.ledger .was{font:500 18px/1 var(--display);color:var(--ash);text-decoration:line-through;text-decoration-color:var(--bordeaux)}
+.ledger .now{font:800 34px/1 var(--display);font-stretch:70%;min-width:5ch;text-align:right}
+.ledger .sum .k{font-weight:600}
+.ledger .sum .now{color:var(--brass)}
+@media (max-width:900px){.case{grid-template-columns:1fr;gap:40px}}
+
+/* trust */
+.logos{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.logo{height:96px;border:1px dashed var(--line);border-radius:8px;display:grid;place-items:center;color:var(--ash);font:500 14px/1.3 var(--display);text-align:center;padding:8px}
+.quote{margin-top:48px;max-width:760px;font-size:24px;line-height:1.5}
+.quote footer{margin-top:14px;font:500 15px/1 var(--display);color:var(--ash)}
+@media (max-width:760px){.logos{grid-template-columns:repeat(2,1fr)}}
+
+/* about */
+.about{display:grid;grid-template-columns:360px 1fr;gap:64px;align-items:center}
+.photo{aspect-ratio:4/5;border-radius:10px;background:linear-gradient(160deg,var(--roast-2),var(--roast));border:1px solid var(--line);display:grid;place-items:center;color:var(--ash);font:500 15px/1 var(--display)}
+.about .body p{margin-top:18px;color:var(--ash);max-width:56ch}
+.about .body p:first-of-type{color:var(--crema);font-size:21px}
+.creds{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;list-style:none;padding:0}
+.creds li{font:500 14px/1 var(--display);border:1px solid var(--line);padding:9px 12px;border-radius:5px}
+@media (max-width:860px){.about{grid-template-columns:1fr}.photo{max-width:320px}}
+
+/* contact */
+.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+label{display:grid;gap:8px;font:600 14px/1 var(--display);color:var(--crema)}
+label.full{grid-column:1/-1}
+input,select,textarea{font:16px/1.4 var(--body);color:var(--crema);background:var(--roast);border:1px solid var(--line);border-radius:6px;padding:14px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brass)}
+textarea{min-height:130px;resize:vertical}
+.form-foot{grid-column:1/-1;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.form-foot small{color:var(--ash);font-size:14px}
+.sent{grid-column:1/-1;color:var(--brass);font-weight:600}
+.direct{margin-top:32px;display:grid;gap:10px;font-size:17px}
+.direct a{text-decoration-color:var(--brass-soft);text-underline-offset:4px}
+@media (max-width:860px){.contact{grid-template-columns:1fr}form{grid-template-columns:1fr}}
+.foot{border-top:1px solid var(--line);padding:30px 0;color:var(--ash);font-size:14px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#">[Imię Nazwisko]<span>.</span></a>
+    <ul>
+      <li><a href="#proces">Jak pracuję</a></li>
+      <li><a href="#raporty">Raporty</a></li>
+      <li><a href="#case">Case study</a></li>
+      <li><a href="#o-mnie">O mnie</a></li>
+    </ul>
+    <a class="btn" href="#kontakt">Umów rozmowę</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <h1>Pokażę Ci, gdzie Twój lokal traci pieniądze.</h1>
+      <p class="lede">Analizuję przychody i koszty restauracji oraz barów. Dostajesz raport, z którego wynika, co zmienić w menu, grafiku i zakupach, a nie kolejną tabelkę do przejrzenia.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#kontakt">Umów bezpłatną rozmowę</a>
+        <a class="btn btn-ghost" href="#raporty">Zobacz przykładowe raporty</a>
+      </div>
+      <div class="hero-facts">
+        <div><strong>[40+]</strong>przeanalizowanych lokali</div>
+        <div><strong>[7 dni]</strong>do pierwszego raportu</div>
+        <div><strong>[1 rozmowa]</strong>żeby zacząć</div>
+      </div>
+    </div>
+
+    <div class="printer" aria-label="Przykładowy raport w formie paragonu">
+      <div class="receipt-clip">
+        <div class="receipt">
+          <div class="c hd">RAPORT MIESIĘCZNY</div>
+          <div class="c note">Bistro przykładowe · listopad</div>
+          <hr>
+          <div class="row"><span>Przychód</span><b>412 300 zł</b></div>
+          <div class="row"><span>Śr. rachunek</span><b>86,40 zł</b></div>
+          <div class="row"><span>Rachunki</span><b>4 772</b></div>
+          <hr>
+          <div class="row warn"><span>Food cost</span><b>34,1%</b></div>
+          <div class="note">cel: 30%, różnica 16 900 zł</div>
+          <div class="row"><span>Koszt pracy</span><b>29,8%</b></div>
+          <div class="row warn"><span>Pon–wt 15–18</span><b>−2 300 zł</b></div>
+          <div class="note">zmiana na sali, która się nie zwraca</div>
+          <div class="row"><span>Pozycje menu</span><b>48</b></div>
+          <div class="row warn"><span>w tym nierentowne</span><b>9</b></div>
+          <hr>
+          <div class="row total"><span>DO ODZYSKANIA</span><span>~19 200 zł/mies.</span></div>
+          <hr>
+          <div class="c note">Dziękujemy. Decyzje na str. 4.</div>
+          <div class="bar" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="proces">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Od paragonów do decyzji w czterech krokach.</h2>
+        <p class="lede">Nie musisz niczego eksportować ani porządkować. Wystarczy dostęp do systemu POS i faktur zakupowych.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><h3>Dane</h3>
+          <p>Zbieram sprzedaż z POS, faktury zakupowe, grafik i koszty stałe z ostatnich 3–12 miesięcy.</p>
+          <div class="out">Ty: 20 minut na przekazanie dostępu</div></div>
+        <div class="step"><div class="n">2</div><h3>Analiza</h3>
+          <p>Liczę food cost każdego dania, rentowność godzin i dni, marże na napojach i straty.</p>
+          <div class="out">Ja: 3–5 dni pracy</div></div>
+        <div class="step"><div class="n">3</div><h3>Raport</h3>
+          <p>Kilkanaście slajdów: co działa, co nie, ile to kosztuje. Bez żargonu, z liczbami w złotówkach.</p>
+          <div class="out">Ty: raport PDF i godzina omówienia</div></div>
+        <div class="step"><div class="n">4</div><h3>Decyzje</h3>
+          <p>Lista konkretnych zmian z wyliczonym efektem. Po miesiącu sprawdzamy, co faktycznie się poprawiło.</p>
+          <div class="out">Razem: plan i kontrola wyników</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="raporty">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Tak wyglądają moje raporty.</h2>
+        <p class="lede">Każdy slajd odpowiada na jedno pytanie właściciela i kończy się jedną rekomendacją. Dane na przykładach są zmienione.</p>
+      </div>
+      <div class="reports">
+
+        <article class="slide big">
+          <h3>Które dania zarabiają, a które tylko zajmują miejsce w karcie?<span class="ex">przykład</span></h3>
+          <p class="q">Menu engineering: popularność dania a marża na jednej porcji.</p>
+          <svg viewBox="0 0 520 380" role="img" aria-label="Macierz menu: popularność i marża dań">
+            <rect x="40" y="10" width="230" height="160" fill="#2C221C"/><rect x="270" y="10" width="230" height="160" fill="#33281F"/>
+            <rect x="40" y="170" width="230" height="160" fill="#2a1d1d"/><rect x="270" y="170" width="230" height="160" fill="#2C221C"/>
+            <line x1="270" y1="10" x2="270" y2="330" stroke="#8E7444" stroke-dasharray="3 4"/>
+            <line x1="40" y1="170" x2="500" y2="170" stroke="#8E7444" stroke-dasharray="3 4"/>
+            <text x="52" y="32" style="fill:#EDE3D3;font-size:13px;font-weight:700">Zagadki</text><text x="52" y="48">wysoka marża, mało zamówień</text>
+            <text x="282" y="32" style="fill:#C9A35C;font-size:13px;font-weight:700">Gwiazdy</text><text x="282" y="48">zostaw i eksponuj</text>
+            <text x="52" y="192" style="fill:#A23A48;font-size:13px;font-weight:700">Do usunięcia</text><text x="52" y="208">niska marża, mało zamówień</text>
+            <text x="282" y="192" style="fill:#EDE3D3;font-size:13px;font-weight:700">Konie pociągowe</text><text x="282" y="208">popularne, podnieś cenę</text>
+            <g fill="#C9A35C"><circle cx="330" cy="80" r="7"/><circle cx="390" cy="110" r="9"/><circle cx="455" cy="70" r="6"/><circle cx="420" cy="140" r="7"/></g>
+            <g fill="#EDE3D3"><circle cx="120" cy="90" r="6"/><circle cx="200" cy="120" r="7"/><circle cx="160" cy="70" r="5"/>
+              <circle cx="320" cy="240" r="8"/><circle cx="410" cy="260" r="9"/><circle cx="470" cy="215" r="7"/><circle cx="360" cy="300" r="6"/></g>
+            <g fill="#A23A48"><circle cx="90" cy="250" r="6"/><circle cx="150" cy="290" r="7"/><circle cx="215" cy="230" r="6"/><circle cx="120" cy="215" r="5"/></g>
+            <text x="270" y="352" text-anchor="middle">popularność (zamówienia / mies.)</text>
+            <text x="16" y="170" text-anchor="middle" transform="rotate(-90 16 170)">marża na porcji</text>
+            <text x="400" y="104" style="fill:#EDE3D3">burger klasyczny</text>
+            <text x="160" y="284" style="fill:#EDE3D3">risotto z krewetkami</text>
+          </svg>
+          <p class="take"><b>Rekomendacja:</b> usunąć 4 dania z dolnego lewego pola i podnieść cenę 3 „koni pociągowych” o 2–3 zł. Efekt: ok. +6 100 zł marży miesięcznie.</p>
+        </article>
+
+        <article class="slide">
+          <h3>Food cost tydzień po tygodniu<span class="ex">przykład</span></h3>
+          <p class="q">Cel: 30%. Czerwone tygodnie to zakupy bez kontroli.</p>
+          <svg viewBox="0 0 440 170" role="img" aria-label="Wykres food cost w 8 tygodniach">
+            <line x1="20" y1="58" x2="430" y2="58" stroke="#C9A35C" stroke-dasharray="4 4"/><text x="430" y="50" text-anchor="end" style="fill:#C9A35C">cel 30%</text>
+            <g>
+              <rect x="24" y="64" width="34" height="86" fill="#8E7444"/><rect x="74" y="56" width="34" height="94" fill="#8E7444"/>
+              <rect x="124" y="38" width="34" height="112" fill="#A23A48"/><rect x="174" y="30" width="34" height="120" fill="#A23A48"/>
+              <rect x="224" y="60" width="34" height="90" fill="#8E7444"/><rect x="274" y="44" width="34" height="106" fill="#A23A48"/>
+              <rect x="324" y="62" width="34" height="88" fill="#8E7444"/><rect x="374" y="66" width="34" height="84" fill="#C9A35C"/>
+            </g>
+            <line x1="20" y1="150" x2="430" y2="150" stroke="#3A2E26"/>
+            <text x="41" y="166" text-anchor="middle">t1</text><text x="91" y="166" text-anchor="middle">t2</text><text x="141" y="166" text-anchor="middle">t3</text><text x="191" y="166" text-anchor="middle">t4</text>
+            <text x="241" y="166" text-anchor="middle">t5</text><text x="291" y="166" text-anchor="middle">t6</text><text x="341" y="166" text-anchor="middle">t7</text><text x="391" y="166" text-anchor="middle">t8</text>
+          </svg>
+          <p class="take"><b>Rekomendacja:</b> jedno zamówienie tygodniowo u dostawcy warzyw zamiast trzech.</p>
+        </article>
+
+        <article class="slide">
+          <h3>Kiedy lokal naprawdę zarabia?<span class="ex">przykład</span></h3>
+          <p class="q">Sprzedaż na godzinę pracy obsługi, dni × godziny.</p>
+          <svg viewBox="0 0 440 170" role="img" aria-label="Mapa sprzedaży według dni i godzin">
+            <g font-size="11">
+              <text x="18" y="27">pn</text><text x="18" y="47">wt</text><text x="18" y="67">śr</text><text x="18" y="87">cz</text><text x="18" y="107">pt</text><text x="18" y="127">sb</text><text x="18" y="147">nd</text>
+            </g>
+            <g id="hm"></g>
+            <g><text x="60" y="166">12</text><text x="150" y="166">15</text><text x="240" y="166">18</text><text x="330" y="166">21</text></g>
+          </svg>
+          <p class="take"><b>Rekomendacja:</b> skrócić zmianę popołudniową w pn–wt. Oszczędność: 2 300 zł/mies.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="case">
+    <div class="wrap case">
+      <div>
+        <p class="sample">Przykładowe case study w makiecie: do podmiany na prawdziwy przypadek klienta.</p>
+        <h2>Bistro na 60 miejsc: plus 21 tys. zł miesięcznie.</h2>
+        <div class="body" style="margin-top:22px">
+          <p>Właściciel miał pełną salę, a na koniec miesiąca prawie nic nie zostawało. Podejrzewał czynsz. Problem leżał gdzie indziej: w trzech daniach, zakupach bez kontroli i pustych popołudniach z pełną obsadą.</p>
+          <p>Zmiany wdrożyliśmy w dwa tygodnie. Bez zwolnień i bez podnoszenia cen na całej karcie.</p>
+        </div>
+      </div>
+      <div class="ledger" aria-label="Wyniki przed i po wdrożeniu zmian">
+        <div class="l"><span class="k">Food cost</span><span class="was">35,2%</span><span class="now">29,6%</span></div>
+        <div class="l"><span class="k">Koszt pracy</span><span class="was">31,0%</span><span class="now">27,9%</span></div>
+        <div class="l"><span class="k">Pozycje w menu</span><span class="was">52</span><span class="now">41</span></div>
+        <div class="l"><span class="k">Średni rachunek</span><span class="was">79 zł</span><span class="now">84 zł</span></div>
+        <div class="l sum"><span class="k">Wynik miesięczny</span><span class="was">+3 800 zł</span><span class="now">+24 900 zł</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="zaufali">
+    <div class="wrap">
+      <div class="sec-head"><h2>Zaufali mi.</h2></div>
+      <div class="logos">
+        <div class="logo">[logo restauracji]</div><div class="logo">[logo baru]</div><div class="logo">[logo kawiarni]</div>
+        <div class="logo">[logo restauracji]</div><div class="logo">[logo sieci]</div>
+      </div>
+      <blockquote class="quote">„[Opinia klienta: jedno, dwa zdania o konkretnym efekcie współpracy, np. ile zaoszczędził albo co zmienił w karcie.]”
+        <footer>[Imię Nazwisko], [lokal, miasto]</footer></blockquote>
+    </div>
+  </section>
+
+  <section id="o-mnie">
+    <div class="wrap about">
+      <div class="photo">[Twoje zdjęcie]</div>
+      <div class="body">
+        <h2>Liczby z gastronomii znam od strony sali i od strony arkusza.</h2>
+        <p>[Krótko: skąd się wzięłaś/wziąłeś w gastronomii, np. kilka lat jako manager lokalu, potem analityka.]</p>
+        <p>Pracuję z małymi i średnimi lokalami: restauracjami, bistro, barami i kawiarniami. Nie sprzedaję oprogramowania ani szkoleń. Liczę, tłumaczę i pomagam wdrożyć zmiany.</p>
+        <ul class="creds"><li>[POS: np. Gastro, Dotykačka, Square]</li><li>[Excel / Power BI]</li><li>[certyfikat / uczelnia]</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt">
+    <div class="wrap contact">
+      <div>
+        <h2>Porozmawiajmy o Twoim lokalu.</h2>
+        <p class="lede">Pierwsza rozmowa trwa 30 minut i jest bezpłatna. Powiesz mi, co Cię niepokoi w wynikach, a ja powiem, czy i jak mogę pomóc.</p>
+        <div class="direct">
+          <a href="tel:+48000000000">[+48 000 000 000]</a>
+          <a href="mailto:kontakt@example.com">[kontakt@twojadomena.pl]</a>
+        </div>
+      </div>
+      <form id="f" novalidate>
+        <label>Imię<input name="imie" autocomplete="name" required></label>
+        <label>Nazwa lokalu<input name="lokal" required></label>
+        <label>E-mail lub telefon<input name="kontakt" required></label>
+        <label>Rodzaj lokalu<select name="typ"><option>Restauracja</option><option>Bar</option><option>Kawiarnia</option><option>Bistro / food truck</option><option>Kilka lokali</option></select></label>
+        <label class="full">Co chcesz sprawdzić?<textarea name="wiad" placeholder="Np. food cost rośnie od pół roku i nie wiem dlaczego"></textarea></label>
+        <div class="form-foot"><button class="btn" type="submit">Wyślij zapytanie</button><small>Odpowiadam w ciągu 24 godzin.</small></div>
+        <p class="sent" id="sent" hidden>Zapytanie wysłane. Odezwę się w ciągu 24 godzin.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<div class="foot"><div class="wrap">© 2027 [Imię Nazwisko], analiza danych dla gastronomii</div></div>
+
+<script>
+// heatmap: sprzedaż na godzinę pracy (przykład)
+const hm=document.getElementById('hm'), NS='http://www.w3.org/2000/svg';
+const base=[[2,2,1,1,1,2,3,3,2,1],[2,2,1,1,1,2,3,3,2,1],[3,3,2,2,2,3,4,4,3,2],[3,3,2,2,3,4,4,5,4,2],[3,3,3,3,4,5,5,5,5,4],[3,4,4,4,4,5,5,5,5,4],[4,5,5,4,3,3,3,2,2,1]];
+const col=['#2a1d1d','#5b2a31','#8E7444','#b08f52','#C9A35C','#e0c17f'];
+base.forEach((r,y)=>r.forEach((v,x)=>{const c=document.createElementNS(NS,'rect');c.setAttribute('x',44+x*38);c.setAttribute('y',14+y*20);c.setAttribute('width',35);c.setAttribute('height',17);c.setAttribute('rx',2);c.setAttribute('fill',col[v]);hm.appendChild(c);}));
+// formularz demo
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(!f.reportValidity())return;document.getElementById('sent').hidden=false;f.querySelector('button').disabled=true;});
+</script>
+</body>
+</html>

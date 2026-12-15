@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SKALO: propozycja pierwszego ekranu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFFFFF;--ink:#17191B;--muted:#5F666C;--steel:#EEF0F1;--line:#DDE1E3;--save:#24804A;--save-bg:#E6F3EA;--tag:#FFE24A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Onest",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.note{background:var(--steel);font-size:14px;color:var(--muted);padding:10px 0}
+nav{display:flex;justify-content:space-between;align-items:center;height:72px}
+.logo{font-weight:800;font-size:22px;letter-spacing:.06em}
+nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;color:var(--muted);font-size:15px}
+nav .btn{padding:11px 16px;font-size:15px}
+@media(max-width:860px){nav ul{display:none}}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:15px 22px;border-radius:8px}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center;padding:56px 0 88px}
+h1{font-size:clamp(40px,5.4vw,64px);line-height:1.04;letter-spacing:-.025em;margin:0;font-weight:800}
+.what{font-size:20px;color:var(--muted);margin:22px 0 0;max-width:34ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.proof{margin-top:34px;display:flex;gap:28px;flex-wrap:wrap;font-size:15px;color:var(--muted)}
+.proof b{display:block;color:var(--ink);font-size:24px}
+/* order card */
+.order{border:1.5px solid var(--ink);border-radius:14px;background:#fff;box-shadow:0 18px 40px -24px rgba(23,25,27,.35);overflow:hidden}
+.order header{display:flex;justify-content:space-between;align-items:baseline;padding:18px 22px;border-bottom:1px solid var(--line)}
+.order header b{font-size:17px}
+.order header span{font-size:14px;color:var(--muted)}
+.row{display:grid;grid-template-columns:1.3fr 1fr auto;gap:14px;align-items:center;padding:14px 22px;border-bottom:1px solid var(--line)}
+.row .p{font-weight:600;font-size:16px}
+.row .q{display:block;font-weight:400;color:var(--muted);font-size:14px}
+.sup{font-size:14px;color:var(--muted);transition:color .2s}
+.sup b{display:block;color:var(--ink);font-size:16px}
+.row.done .sup b{color:var(--save)}
+.save{font-size:14px;font-weight:600;color:var(--save);background:var(--save-bg);padding:5px 9px;border-radius:6px;white-space:nowrap;opacity:0;transition:opacity .3s}
+.row.done .save{opacity:1}
+.order footer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line)}
+.order footer div{background:var(--steel);padding:16px 18px;font-size:14px;color:var(--muted)}
+.order footer b{display:block;color:var(--ink);font-size:20px}
+.order footer .tot b{color:var(--save)}
+@media(max-width:920px){.hero{grid-template-columns:1fr;padding-top:32px}}
+@media(max-width:520px){.row{grid-template-columns:1fr auto}.row .sup{grid-column:1/-1;grid-row:2}.order footer{grid-template-columns:1fr}}
+/* story */
+.story{border-top:1px solid var(--line);padding:72px 0 96px}
+.story h2{font-size:32px;letter-spacing:-.015em;margin:0 0 28px}
+.beats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.beat h3{font-size:15px;color:var(--muted);font-weight:600;margin:0 0 8px}
+.beat p{margin:0;font-size:18px}
+@media(max-width:860px){.beats{grid-template-columns:1fr}}
+.alts{margin-top:48px;padding:24px;background:var(--steel);border-radius:10px}
+.alts h3{margin:0 0 10px;font-size:17px}
+.alts ul{margin:0;padding-left:20px}
+@media (prefers-reduced-motion:reduce){.sup,.save{transition:none}}
+</style>
+</head>
+<body>
+<div class="note"><div class="wrap">Propozycja komunikacji dla SKALO (zgłoszenie SKALO-B). Produkty, dostawcy i ceny w makiecie są przykładowe.</div></div>
+<div class="wrap">
+  <nav><span class="logo">SKALO</span><ul><li>Jak działa</li><li>Dla restauracji</li><li>Dla sieci hoteli</li><li>Cennik</li></ul><a class="btn" href="#">Umów demo</a></nav>
+
+  <div class="hero">
+    <div>
+      <h1>Najniższa cena na każdą pozycję. Jedno zamówienie, jedna faktura.</h1>
+      <p class="what">SKALO porównuje setki dostawców przy każdym zamówieniu i sam wybiera najtańszego na każdy produkt. Ty klikasz „zamów” raz.</p>
+      <div class="cta"><a class="btn" href="#">Sprawdź, ile przepłacasz</a><a class="btn alt" href="#">Umów demo</a></div>
+      <div class="proof">
+        <div><b>setki</b>dostawców w jednym koszyku</div>
+        <div><b>1 faktura</b>zbiorcza za cały miesiąc</div>
+        <div><b>15 dni</b>odroczonej płatności</div>
+      </div>
+    </div>
+
+    <div class="order" aria-label="Przykładowe zamówienie w SKALO">
+      <header><b>Zamówienie na jutro, 6:00</b><span>Bistro, kuchnia</span></header>
+      <div id="rows"></div>
+      <footer>
+        <div><b id="nSup">5</b>dostawców</div>
+        <div><b>1</b>zamówienie i faktura</div>
+        <div class="tot"><b id="tot">0 zł</b>oszczędności dziś</div>
+      </footer>
+    </div>
+  </div>
+</div>
+
+<section class="story"><div class="wrap">
+  <h2>Pomysł na historię produktu</h2>
+  <div class="beats">
+    <div class="beat"><h3>Problem</h3><p>Szef kuchni po zamknięciu wydzwania do pięciu hurtowni, a cen nie porównuje, bo nie ma kiedy. Właściciel dowiaduje się, ile przepłacił, dopiero z faktur.</p></div>
+    <div class="beat"><h3>Zmiana</h3><p>Lista zakupów trafia do jednego miejsca. Przy każdej pozycji SKALO sprawdza wszystkich dostawców naraz i bierze najtańszego.</p></div>
+    <div class="beat"><h3>Efekt</h3><p>Jedno kliknięcie zamiast pięciu telefonów, jedna faktura zamiast trzydziestu, a w panelu widać, ile lokal zaoszczędził w tym miesiącu.</p></div>
+  </div>
+  <div class="alts">
+    <h3>Inne warianty hasła (do 70 znaków)</h3>
+    <ul>
+      <li>Zamawiasz jak zawsze. Płacisz najmniej na rynku.</li>
+      <li>Wszyscy dostawcy w jednym koszyku. Zawsze najtańszy wybrany.</li>
+      <li>Przestań przepłacać za masło. I za resztę zamówienia.</li>
+    </ul>
+  </div>
+</div></section>
+
+<script>
+{
+const items=[
+  {p:'Masło 82%',q:'10 kg',prices:[[ 'Hurtownia A',41.90],['Hurtownia B',39.50],['Hurtownia C',37.80]]},
+  {p:'Pomidory malinowe',q:'12 kg',prices:[['Warzywa D',14.90],['Hurtownia A',13.20],['Hurtownia B',12.40]]},
+  {p:'Mąka typ 00',q:'25 kg',prices:[['Hurtownia C',4.10],['Hurtownia B',3.85],['Młyn E',3.49]]},
+  {p:'Łosoś, filet',q:'6 kg',prices:[['Ryby F',79.00],['Hurtownia A',74.50],['Ryby G',69.90]]},
+  {p:'Śmietanka 30%',q:'8 l',prices:[['Hurtownia B',17.40],['Hurtownia C',16.20],['Hurtownia A',15.10]]}
+];
+const qn=s=>parseFloat(s);
+const zl=n=>n.toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2})+' zł';
+const rows=document.getElementById('rows');
+rows.innerHTML=items.map((it,i)=>`<div class="row" id="r${i}"><div class="p">${it.p}<span class="q">${it.q}</span></div><div class="sup" id="s${i}"><b>${zl(it.prices[0][1])}/${it.q.split(' ')[1]}</b>${it.prices[0][0]}</div><span class="save" id="v${i}"></span></div>`).join('');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let total=0;
+function settle(i){const it=items[i],best=it.prices[it.prices.length-1],worst=it.prices[0];const unit=it.q.split(' ')[1];
+  document.getElementById('s'+i).innerHTML=`<b>${zl(best[1])}/${unit}</b>najtańszy: ${best[0]}`;
+  const s=(worst[1]-best[1])*qn(it.q);total+=s;document.getElementById('v'+i).textContent='−'+zl(s);
+  document.getElementById('r'+i).classList.add('done');document.getElementById('tot').textContent=zl(total);}
+document.getElementById('nSup').textContent=new Set(items.map(it=>it.prices[it.prices.length-1][0])).size;
+if(reduce){items.forEach((_,i)=>settle(i));}
+else{items.forEach((it,i)=>{let k=0;const unit=it.q.split(' ')[1];const t=setInterval(()=>{k++;if(k<it.prices.length){document.getElementById('s'+i).innerHTML=`<b>${zl(it.prices[k][1])}/${unit}</b>${it.prices[k][0]}`;}else{clearInterval(t);settle(i);}},380+i*90);});}
+}
+</script>
+</body>
+</html>
