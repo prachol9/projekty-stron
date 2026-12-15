@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Remonty-Wykończenia Kraków Team: remonty i wykończenia w Krakowie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--plaster:#FAFAF7;--ink:#1C1F21;--muted:#5E6366;--concrete:#E4E3DE;--line:#CFCDC6;--tape:#1F6FE0;--tape-dk:#1757B3;--wood:#B9875A;
+  --h:"Barlow Condensed","Arial Narrow",sans-serif;--b:"Barlow",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--plaster);color:var(--ink);font:17px/1.6 var(--b);overflow-x:clip}
+:focus-visible{outline:3px solid var(--tape);outline-offset:3px}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--h);margin:0;line-height:1.02;font-weight:800}
+h2{font-size:clamp(36px,5vw,56px)}
+p{margin:0}
+.btn{display:inline-block;font:700 17px/1 var(--b);text-decoration:none;padding:16px 24px;border-radius:4px;border:0;cursor:pointer;background:var(--tape);color:#fff}
+.btn:hover{background:var(--tape-dk)}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+/* nav */
+header{position:sticky;top:0;z-index:5;background:rgba(250,250,247,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
+.logo{font:800 24px/1 var(--h);text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{display:inline-block;width:26px;height:12px;background:var(--tape);transform:rotate(-8deg)}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-weight:500}
+.nav ul a{text-decoration:none;color:var(--muted)}.nav ul a:hover{color:var(--ink)}
+.tel{font:700 18px/1 var(--b);text-decoration:none;white-space:nowrap}
+@media (max-width:900px){.nav ul{display:none}}
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;padding:72px 0 96px;align-items:start}
+.hero h1{font-size:clamp(48px,7vw,88px);max-width:12ch}
+.tape{display:inline-block;background:var(--tape);color:#fff;padding:2px 14px 0;transform:rotate(-1.5deg);margin-top:6px}
+.hero .lede{font-size:20px;color:var(--muted);max-width:40ch;margin-top:24px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.trust{display:flex;gap:32px;flex-wrap:wrap;margin-top:44px;padding-top:22px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+.trust b{display:block;font:800 30px/1 var(--h);color:var(--ink);margin-bottom:4px}
+/* calculator */
+.calc{background:#fff;border:2px solid var(--ink);border-radius:6px;padding:28px;position:relative;box-shadow:10px 10px 0 var(--concrete)}
+.calc::before{content:"";position:absolute;top:-14px;left:36px;width:110px;height:26px;background:var(--tape);opacity:.92;transform:rotate(-4deg)}
+.calc h2{font-size:32px}
+.calc .sub{color:var(--muted);font-size:15px;margin:6px 0 20px}
+.calc fieldset{border:0;padding:0;margin:0 0 18px}
+.calc legend{font-weight:600;font-size:15px;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chips span{display:block;padding:10px 14px;border:1.5px solid var(--line);border-radius:4px;font-size:15px;font-weight:500;min-height:44px;display:grid;place-items:center}
+.chips input:checked+span{border-color:var(--tape);background:#EAF1FC;color:var(--tape-dk)}
+.chips input:focus-visible+span{outline:3px solid var(--tape);outline-offset:2px}
+.range{display:flex;align-items:center;gap:14px}
+.range input{flex:1;accent-color:var(--tape);height:44px}
+.range output{font:800 26px/1 var(--h);min-width:4.2ch;text-align:right}
+.result{margin-top:8px;padding:18px;background:var(--concrete);border-radius:4px}
+.result .v{font:800 40px/1.05 var(--h)}
+.result small{display:block;color:var(--muted);font-size:14px;margin-top:6px}
+.calc .btn{width:100%;margin-top:16px;text-align:center}
+@media (max-width:920px){.hero{grid-template-columns:1fr;padding-top:48px}}
+/* sections */
+section{padding:96px 0;border-top:1px solid var(--line)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;margin-bottom:44px}
+.head p{color:var(--muted);max-width:44ch}
+.services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line);border:2px solid var(--line)}
+.svc{background:var(--plaster);padding:28px 26px}
+.svc h3{font-size:28px}
+.svc p{color:var(--muted);margin-top:8px;font-size:16px}
+.svc .from{margin-top:16px;font-weight:600;color:var(--tape-dk)}
+@media (max-width:860px){.services{grid-template-columns:1fr}}
+.gallery{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:220px 220px;gap:12px}
+.ph{background:repeating-linear-gradient(45deg,var(--concrete) 0 12px,#ECEBE6 12px 24px);border-radius:4px;display:flex;align-items:flex-end;padding:14px;font-weight:600;font-size:15px}
+.ph:first-child{grid-row:span 2}
+.ph span{background:var(--plaster);padding:6px 10px;border-radius:3px}
+@media (max-width:760px){.gallery{grid-template-columns:1fr 1fr;grid-template-rows:180px 180px 180px}.ph:first-child{grid-column:span 2;grid-row:auto}}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;counter-reset:s}
+.steps li{counter-increment:s;border-top:4px solid var(--ink);padding-top:16px}
+.steps li::before{content:counter(s);font:800 44px/1 var(--h);color:var(--tape)}
+.steps h3{font-size:24px;margin-top:8px}
+.steps p{color:var(--muted);font-size:15.5px;margin-top:6px}
+@media (max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+.area{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.area ul{columns:2;padding-left:20px;margin:18px 0 0;color:var(--muted)}
+.map{aspect-ratio:4/3;background:#E7EEF6;border-radius:6px;position:relative;overflow:hidden}
+.map svg{width:100%;height:100%;display:block}
+@media (max-width:860px){.area{grid-template-columns:1fr}}
+.reviews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.rev{border:1.5px dashed var(--line);border-radius:6px;padding:24px;color:var(--muted);font-size:16px}
+.rev b{display:block;color:var(--ink);margin-top:12px;font-size:15px}
+@media (max-width:860px){.reviews{grid-template-columns:1fr}}
+.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px}
+.contact .big{font:800 40px/1.1 var(--h);margin-top:24px;display:block;text-decoration:none}
+.contact .muted{color:var(--muted);margin-top:8px}
+#f{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#f label{display:grid;gap:6px;font-weight:600;font-size:15px}
+#f .full{grid-column:1/-1}
+input[type=text],input[type=tel],select,textarea{font:16px/1.4 var(--b);padding:13px;border:1.5px solid var(--line);border-radius:4px;background:#fff;color:var(--ink);min-height:48px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--tape)}
+textarea{min-height:120px;resize:vertical}
+.ok{grid-column:1/-1;color:var(--tape-dk);font-weight:600}
+@media (max-width:860px){.contact{grid-template-columns:1fr}#f{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+
+.demo{background:var(--ink);color:#fff;font-size:14px;padding:9px 0;text-align:center}
+.demo a{color:#fff}
+.fb{display:flex;align-items:center;gap:18px;flex-wrap:wrap;border:2px solid var(--ink);border-radius:6px;padding:24px 28px;background:#fff}
+.fb b{font:800 44px/1 var(--h)}
+.fb p{color:var(--muted)}
+.wrap.hero{padding-left:24px;padding-right:24px}
+</style>
+</head>
+<body>
+<div class="demo">Projekt poglądowy strony przygotowany dla firmy Remonty-Wykończenia Kraków Team. To jeszcze nie jest oficjalna strona firmy.</div>
+<header><div class="wrap nav">
+  <a class="logo" href="#"><i aria-hidden="true"></i>KRAKÓW TEAM</a>
+  <ul><li><a href="#uslugi">Usługi</a></li><li><a href="#realizacje">Realizacje</a></li><li><a href="#jak">Jak pracujemy</a></li><li><a href="#kontakt">Kontakt</a></li></ul>
+  <a class="tel" href="tel:+48798730953">798 730 953</a>
+</div></header>
+<main>
+<div class="wrap hero">
+  <div>
+    <h1>Wykończenia, które widać <span class="tape">z bliska.</span></h1>
+    <p class="lede">Łazienki, salony i całe piętra domów. Płytki wielkoformatowe 120×60, cokoły zlicowane z tynkiem, dopracowane fugi. Kraków i okolice.</p>
+    <div class="hero-cta"><a class="btn" href="#kontakt">Wyceń remont online</a><a class="btn alt" href="#realizacje">Zobacz realizacje</a></div>
+    <div class="trust"><div><b>1,7 tys.</b>obserwujących na Facebooku</div><div><b>120×60</b>płytki wielkoformatowe</div><div><b>Dom i blok</b>mieszkania i domy jednorodzinne</div></div>
+  </div>
+  <form class="calc" id="calc" aria-labelledby="calc-h" onsubmit="return false">
+    <h2 id="calc-h">Ile może kosztować Twój remont?</h2>
+    <p class="sub">Wybierz trzy rzeczy i zobacz orientacyjny koszt robocizny z materiałem.</p>
+    <fieldset><legend>Co remontujesz?</legend><div class="chips" id="room"></div></fieldset>
+    <fieldset><legend>Powierzchnia</legend><div class="range"><input type="range" id="area" min="3" max="120" value="6" aria-label="Powierzchnia w metrach kwadratowych"><output id="areaOut">6 m²</output></div></fieldset>
+    <fieldset><legend>Standard wykończenia</legend><div class="chips" id="std"></div></fieldset>
+    <div class="result" aria-live="polite"><div class="v" id="price"></div><small>Orientacyjnie. Stawki w kalkulatorze ustawimy według Waszego cennika. Dokładną wycenę przygotujemy na podstawie zdjęć i wymiarów.</small></div>
+    <a class="btn" href="#kontakt" id="toForm">Poproś o dokładną wycenę</a>
+  </form>
+</div>
+<section id="uslugi"><div class="wrap">
+  <div class="head"><h2>Czym się zajmujemy</h2><p>Specjalizujemy się w precyzyjnych wykończeniach. Detale, które u innych ekip wychodzą krzywo, u nas są równe.</p></div>
+  <div class="services" id="services"></div>
+</div></section>
+<section id="realizacje"><div class="wrap">
+  <div class="head"><h2>Ostatnie realizacje</h2><p>W tym miejscu pojawią się zdjęcia Waszych realizacji, te same, które publikujecie na Facebooku.</p></div>
+  <div class="gallery"><div class="ph"><span>Remont piętra w domu jednorodzinnym</span></div><div class="ph"><span>Płytki 120×60: salon, kuchnia, łazienka</span></div><div class="ph"><span>Dwie łazienki w jednym domu</span></div><div class="ph"><span>Deska lamelowa z kompozytu</span></div><div class="ph"><span>Cokoły zlicowane z tynkiem</span></div></div>
+</div></section>
+<section id="jak"><div class="wrap">
+  <div class="head"><h2>Jak pracujemy</h2><p>Wiesz, co się dzieje na każdym etapie. Termin i cenę dostajesz na piśmie, zanim zaczniemy.</p></div>
+  <ol class="steps" id="steps"></ol>
+</div></section>
+<section id="obszar"><div class="wrap area">
+  <div>
+    <h2>Kraków i okolice</h2>
+    <p class="muted" style="color:var(--muted);margin-top:16px">Wstępną wycenę zrobimy ze zdjęć i wymiarów, bez umawiania wizyty.</p>
+    <ul><li>Kraków</li><li>Wieliczka</li><li>Skawina</li><li>Zielonki</li><li>Zabierzów</li><li>Niepołomice</li><li>Michałowice</li><li>Mogilany</li></ul>
+  </div>
+  <div class="map" aria-hidden="true">
+    <svg viewBox="0 0 400 300">
+      <path d="M0 160C80 150 140 175 200 165C260 155 320 135 400 145" fill="none" stroke="#B9CFE8" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="200" cy="150" r="120" fill="none" stroke="#1F6FE0" stroke-width="2.5" stroke-dasharray="8 6"/>
+      <circle cx="188" cy="62" r="5" fill="#1C1F21"/><text x="197" y="67" font-family="Barlow" font-weight="600" font-size="13">Zielonki</text><circle cx="70" cy="112" r="5" fill="#1C1F21"/><text x="79" y="117" font-family="Barlow" font-weight="600" font-size="13">Zabierzów</text><circle cx="92" cy="222" r="5" fill="#1C1F21"/><text x="101" y="227" font-family="Barlow" font-weight="600" font-size="13">Skawina</text><circle cx="250" cy="228" r="5" fill="#1C1F21"/><text x="259" y="233" font-family="Barlow" font-weight="600" font-size="13">Wieliczka</text><circle cx="300" cy="178" r="5" fill="#1C1F21"/><text x="309" y="183" font-family="Barlow" font-weight="600" font-size="13">Niepołomice</text>
+      <circle cx="200" cy="150" r="9" fill="#1F6FE0"/><text x="214" y="146" font-family="Barlow" font-weight="700" font-size="16">Kraków</text>
+    </svg>
+  </div>
+</div></section>
+
+<section id="kontakt"><div class="wrap contact">
+  <div>
+    <h2>Zapytaj o wycenę</h2>
+    <p class="muted">Wyślij zdjęcia i wymiary pomieszczeń. Odpowiemy z wyceną.</p>
+    <a class="big" href="tel:+48798730953">798 730 953</a>
+    <p class="muted">czekajmarzec@gmail.com</p>
+  </div>
+  <form id="f" novalidate>
+    <label>Imię<input type="text" name="imie" autocomplete="name" required></label>
+    <label>Telefon<input type="tel" name="tel" autocomplete="tel" required></label>
+    <label>Rodzaj prac<select name="rodzaj" id="rodzaj"></select></label>
+    <label>Miejscowość<input type="text" name="miasto"></label>
+    <label class="full">Opisz krótko, co chcesz zrobić<textarea name="opis" id="opis"></textarea></label>
+    <div class="full"><button class="btn" type="submit">Wyślij zapytanie</button></div>
+    <p class="ok" id="ok" hidden>Zapytanie wysłane. Oddzwonimy w ciągu jednego dnia roboczego.</p>
+  </form>
+</div></section>
+</main>
+<footer><div class="wrap">© 2027 Remonty-Wykończenia Kraków Team, remonty i wykończenia wnętrz, Kraków</div></footer>
+<script>
+{
+const rooms=[{k:'lazienka',n:'Łazienka',rate:[1700,2600,3800],def:6},{k:'kuchnia',n:'Kuchnia',rate:[900,1400,2100],def:10},{k:'pokoj',n:'Pokój',rate:[350,600,950],def:15},{k:'mieszkanie',n:'Całe mieszkanie',rate:[900,1400,2200],def:50}];
+const stds=[{n:'Podstawowy'},{n:'Średni'},{n:'Wysoki'}];
+const services=[["Łazienki", "Małe i duże łazienki, płytki wielkoformatowe, kontrastowe fugi, biały montaż.", "wycena po zdjęciach"], ["Remonty domów", "Remont całego piętra domu jednorodzinnego: salon, kuchnia, łazienka.", "wycena po zdjęciach"], ["Płytki wielkoformatowe", "Układanie płytek 120×60 i większych, cokoły zlicowane na równo z tynkiem.", "wycena po zdjęciach"], ["Kuchnie i salony", "Płytki, gładzie i malowanie pod montaż zabudowy kuchennej.", "wycena po zdjęciach"], ["Deska kompozytowa", "Montaż deski lamelowej z kompozytu na profilach aluminiowych.", "wycena po zdjęciach"], ["Mieszkania pod klucz", "Kompleksowe wykończenie mieszkania od stanu deweloperskiego.", "wycena po zdjęciach"]];
+const steps=[["Zapytanie", "Wysyłasz zdjęcia i wymiary, a my dopytujemy o szczegóły."], ["Wycena", "Dostajesz kosztorys z podziałem na prace i materiały."], ["Termin", "Ustalamy datę startu i zakończenia prac."], ["Remont", "Pracujemy jedną ekipą i na bieżąco informujemy o postępach."], ["Odbiór", "Sprawdzamy wszystko razem, zanim oddamy klucze."]];
+const $=id=>document.getElementById(id);
+$('room').innerHTML=rooms.map((r,i)=>`<label><input type="radio" name="room" value="${i}" ${i===0?'checked':''}><span>${r.n}</span></label>`).join('');
+$('std').innerHTML=stds.map((s,i)=>`<label><input type="radio" name="std" value="${i}" ${i===1?'checked':''}><span>${s.n}</span></label>`).join('');
+$('services').innerHTML=services.map(s=>`<div class="svc"><h3>${s[0]}</h3><p>${s[1]}</p><div class="from">${s[2]}</div></div>`).join('');
+$('steps').innerHTML=steps.map(s=>`<li><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join('');
+$('rodzaj').innerHTML=rooms.map(r=>`<option>${r.n}</option>`).join('')+'<option>Inne prace</option>';
+const fmt=n=>(Math.round(n/500)*500).toLocaleString('pl-PL');
+function calc(){const r=rooms[+document.querySelector('[name=room]:checked').value],s=+document.querySelector('[name=std]:checked').value,a=+$('area').value;
+  $('areaOut').textContent=a+' m²';const base=r.rate[s]*a;$('price').textContent=`${fmt(base*0.9)} – ${fmt(base*1.15)} zł`;}
+document.querySelectorAll('[name=room]').forEach(el=>el.addEventListener('change',()=>{$('area').value=rooms[+el.value].def;calc();}));
+document.querySelectorAll('[name=std]').forEach(el=>el.addEventListener('change',calc));
+$('area').value=rooms[0].def;$('area').addEventListener('input',calc);calc();
+$('toForm').addEventListener('click',()=>{const r=rooms[+document.querySelector('[name=room]:checked').value];$('rodzaj').value=r.n;$('opis').value=`${r.n}, ok. ${$('area').value} m², standard: ${stds[+document.querySelector('[name=std]:checked').value].n.toLowerCase()}.`;});
+$('f').addEventListener('submit',e=>{e.preventDefault();if(!e.target.reportValidity())return;$('ok').hidden=false;e.target.querySelector('button').disabled=true;});
+}
+</script>
+</body>
+</html>
